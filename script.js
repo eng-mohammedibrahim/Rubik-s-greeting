@@ -221,6 +221,9 @@ function drawGreetingText() {
   const introY = 500;
   const eidY = 572;
   const paragraphStartY = 672;
+  const titleText = "\u0639\u064A\u062F\u0643\u0645 \u0645\u0628\u0627\u0631\u0643";
+  const introText = "\u0623\u0628\u0627\u0631\u0643 \u0644\u0643\u0645 \u062D\u0644\u0648\u0644";
+  const eidText = "\u0639\u064A\u062F \u0627\u0644\u0641\u0637\u0631 \u0627\u0644\u0645\u0628\u0627\u0631\u0643";
 
   ctx.save();
   ctx.font = "700 110px 'Aref Ruqaa', 'Cairo', serif";
@@ -235,7 +238,7 @@ function drawGreetingText() {
   ctx.fillStyle = mainGrad;
   ctx.shadowColor = "rgba(255, 255, 255, 0.18)";
   ctx.shadowBlur = 14;
-  ctx.fillText("عيدكم مبارك", centerX, titleY);
+  ctx.fillText(titleText, centerX, titleY);
   ctx.restore();
 
   ctx.save();
@@ -244,7 +247,7 @@ function drawGreetingText() {
   ctx.textBaseline = "middle";
   ctx.direction = "rtl";
   ctx.fillStyle = "rgba(232, 238, 255, 0.94)";
-  ctx.fillText("أبارك لكم حلول", centerX, introY);
+  ctx.fillText(introText, centerX, introY);
   ctx.restore();
 
   const pillW = 560;
@@ -264,7 +267,7 @@ function drawGreetingText() {
   ctx.textBaseline = "middle";
   ctx.direction = "rtl";
   ctx.fillStyle = "#194978";
-  ctx.fillText("عيد الأضحى المبارك", centerX, eidY + 2);
+  ctx.fillText(eidText, centerX, eidY + 2);
   ctx.restore();
 
   drawParagraphLines(

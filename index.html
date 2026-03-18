@@ -176,6 +176,77 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20260318-1"></script>
+  <script>
+    function drawGreetingText() {
+      const centerX = CARD_W / 2;
+      const titleY = 320;
+      const introY = 500;
+      const eidY = 572;
+      const paragraphStartY = 672;
+
+      ctx.save();
+      ctx.font = "700 110px 'Aref Ruqaa', 'Cairo', serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.direction = "rtl";
+
+      const mainGrad = ctx.createLinearGradient(centerX - 260, 0, centerX + 260, 0);
+      mainGrad.addColorStop(0, "#FFFFFF");
+      mainGrad.addColorStop(0.5, "#F4F7FF");
+      mainGrad.addColorStop(1, "#FFFFFF");
+      ctx.fillStyle = mainGrad;
+      ctx.shadowColor = "rgba(255, 255, 255, 0.18)";
+      ctx.shadowBlur = 14;
+      ctx.fillText("عيدكم مبارك", centerX, titleY);
+      ctx.restore();
+
+      ctx.save();
+      ctx.font = "700 42px 'Cairo', 'Tajawal', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.direction = "rtl";
+      ctx.fillStyle = "rgba(232, 238, 255, 0.94)";
+      ctx.fillText("أبارك لكم حلول", centerX, introY);
+      ctx.restore();
+
+      const pillW = 560;
+      const pillH = 74;
+      const pillX = centerX - pillW / 2;
+      const pillY = eidY - pillH / 2;
+      ctx.save();
+      const pillGrad = ctx.createLinearGradient(pillX, pillY, pillX + pillW, pillY + pillH);
+      pillGrad.addColorStop(0, "rgba(255, 255, 255, 0.88)");
+      pillGrad.addColorStop(1, "rgba(232, 238, 255, 0.74)");
+      ctx.fillStyle = pillGrad;
+      roundRect(ctx, pillX, pillY, pillW, pillH, 37);
+      ctx.fill();
+
+      ctx.font = "800 42px 'Cairo', 'Tajawal', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.direction = "rtl";
+      ctx.fillStyle = "#194978";
+      ctx.fillText("عيد الفطر المبارك", centerX, eidY + 2);
+      ctx.restore();
+
+      drawParagraphLines(
+        [
+          "وأسأل الله أن يجعل أيامه لكم مواسم خير وساعات بركة،",
+          "ورمضان مقبول، وأن يعيده عليكم بالأمن والإيمان،",
+          "والسلامة والغفران."
+        ],
+        centerX,
+        paragraphStartY,
+        28,
+        44,
+        "rgba(232, 238, 255, 0.86)"
+      );
+    }
+
+    if (typeof drawCard === "function") {
+      drawCard(document.getElementById("nameInput")?.value?.trim?.() || "");
+    }
+  </script>
 </body>
 </html>
